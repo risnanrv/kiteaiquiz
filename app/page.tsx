@@ -1,103 +1,118 @@
+"use client";
+
+import { useState, useContext } from "react";
+import { QuizContext } from "../context/QuizContext";
+import NameModal from "../components/NameModel";
+import { motion } from "framer-motion";
+import { useRouter } from "next/navigation";
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const context = useContext(QuizContext);
+  const [modalOpen, setModalOpen] = useState(false);
+  const router = useRouter();
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  if (!context) {
+    throw new Error("Home component must be used within QuizProvider");
+  }
+
+  const { startQuiz } = context;
+
+  const handleStart = (name: string) => {
+    startQuiz(name);
+    router.push("/quiz");
+  };
+
+  function handleNameSubmit(name: string): void {
+    handleStart(name);
+  }
+
+  return (
+    <div className="flex flex-col min-h-screen px-4">
+      {/* ✅ Navbar */}
+      <nav className="w-full flex items-center justify-between py-4 sm:py-6 px-2 sm:px-6">
+        {/* Left - Logo */}
+        <div className="flex items-center gap-3">
+          <Image
+            src="/kitelogo.png"
+            alt="Kite AI Logo"
+            width={80}
+            height={80}
+            className="w-43 h-15"
+          />
+          {/* <h1 className="text-2xl sm:text-3xl font-crimson font-bold text-kite-dark">
+            Kite AI
+          </h1> */}
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+
+        {/* Right - Profile */}
+        <Link
+          href="https://x.com/thekaizencoder"
           target="_blank"
-          rel="noopener noreferrer"
+          className="flex items-center gap-2 sm:gap-3 cursor-pointer"
         >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full overflow-hidden border-2 border-kite-beige-light shadow-md hover:scale-105 transition-all duration-300">
+            <Image
+              src="/kaizen.jpg"
+              alt="Kaizen Profile"
+              width={48}
+              height={48}
+              className="object-cover w-full h-full"
+            />
+          </div>
+          <span className="font-dm-sans font-semibold text-kite-dark text-lg hover:underline">
+            Kaizen
+          </span>
+        </Link>
+      </nav>
+
+      {/* ✅ Hero Section */}
+      <div className="flex flex-col items-center justify-center flex-grow text-center mt-12 sm:mt-20">
+        <motion.div
+          initial={{ opacity: 0, y: -30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className="max-w-2xl"
         >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+          <motion.h1
+            className="text-5xl sm:text-6xl md:text-7xl font-crimson font-bold mb-6 text-kite-dark"
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.2, duration: 0.8, ease: "easeOut" }}
+          >
+            Kite AI Quiz
+          </motion.h1>
+
+          <motion.p
+            className="text-lg sm:text-xl md:text-xl text-kite-accent mb-12 font-dm-sans font-medium max-w-2xl mx-auto leading-relaxed"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4, duration: 0.6 }}
+          >
+           How well do you really know Kite AI?<br/>Take the quiz and test how well you understand Kite AI.
+          </motion.p>
+
+          <motion.button
+            className="bg-[#3d2b27] text-white px-8 py-4 rounded-xl font-dm-sans font-semibold text-lg hover:bg-kite-dark hover:scale-105 transition-all duration-300 ease-in-out shadow-xl hover:shadow-2xl"
+            onClick={() => setModalOpen(true)}
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.6, duration: 0.6 }}
+            whileHover={{ scale: 1.05, y: -2 }}
+            whileTap={{ scale: 0.95 }}
+          >
+            Start Quiz
+          </motion.button>
+        </motion.div>
+      </div>
+
+      {/* ✅ Name Modal */}
+<NameModal 
+  isOpen={modalOpen} 
+  onSubmit={handleNameSubmit} 
+  onClose={() => setModalOpen(false)} 
+/>
     </div>
   );
 }
